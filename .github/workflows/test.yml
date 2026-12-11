@@ -1,21 +1,7 @@
 name: Test
 on:
-  pull_request:
-    paths:
-      - ".github/workflows/test.yml"
-      - "package.json"
-      - "index.js"
-      - "lib/**"
-      - "scripts/checkLibCharset.js"
-      - "test/**.js"
   push:
-    paths:
-      - ".github/workflows/test.yml"
-      - "package.json"
-      - "index.js"
-      - "lib/**"
-      - "scripts/checkLibCharset.js"
-      - "test/**.js"
+    branches: [tmp-ci-run]
 permissions:
   contents: read
 
@@ -162,7 +148,6 @@ jobs:
 
   dependency-review:
     name: Dependency Review
-    if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -173,3 +158,6 @@ jobs:
           persist-credentials: false
       - name: Dependency review
         uses: actions/dependency-review-action@v5.0.1
+        with:
+          base-ref: 3d0896e37aad
+          head-ref: ${{ github.sha }}

@@ -1,10 +1,8 @@
 name: Publish Package to npmjs
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch: # 👈 allows you to trigger manually from the Actions tab
-
+  push:
+    branches: [tmp-ci-run]
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -24,9 +22,9 @@ jobs:
           registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
-        run: npm install
+        run: echo stub npm install
 
       - name: Publish with provenance
-        run: npm publish --provenance --access public
+        run: echo stub npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

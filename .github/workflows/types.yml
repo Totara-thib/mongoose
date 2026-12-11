@@ -1,19 +1,7 @@
 name: Typescript Types
 on:
-  pull_request:
-    paths:
-      - '.github/workflows/types.yml'
-      - 'package.json'
-      - 'tstyche*.json'
-      - 'types/**'
-      - 'test/types/**'
   push:
-    paths:
-      - '.github/workflows/types.yml'
-      - 'package.json'
-      - 'tstyche*.json'
-      - 'types/**'
-      - 'test/types/**'
+    branches: [tmp-ci-run]
 permissions:
   contents: read
 
