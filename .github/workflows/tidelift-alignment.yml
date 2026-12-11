@@ -20,9 +20,25 @@ jobs:
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
+      - name: Install Tidelift CLI
+        env:
+          # https://support.tidelift.com/hc/en-us/articles/4406293608596
+          # The hash is the `tidelift` line of tidelift-cli.sha256 for this version.
+          TIDELIFT_CLI_VERSION: 1.16.81
+          TIDELIFT_CLI_SHA256: 509df9668433c943e23347d0020768b4dc58b4b3099550becd750e6f473df2ba
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/tidelift" "https://download.tidelift.com/cli/${TIDELIFT_CLI_VERSION}/linux/tidelift"
+          echo "${TIDELIFT_CLI_SHA256}  $RUNNER_TEMP/tidelift" | sha256sum --check --strict
+          chmod +x "$RUNNER_TEMP/tidelift"
+          "$RUNNER_TEMP/tidelift" version
       - name: Alignment
-        uses: tidelift/alignment-action@8d7700fe795fc01179c1f9fa05b72a089873027d # main
         env:
           TIDELIFT_API_KEY: ${{ secrets.TIDELIFT_API_KEY }}
           TIDELIFT_ORGANIZATION: ${{ secrets.TIDELIFT_ORGANIZATION }}
           TIDELIFT_PROJECT: ${{ secrets.TIDELIFT_PROJECT }}
+          # Align against the files in the repository, as the action did
+          TIDELIFT_NPM_NO_RESOLVE: 1
+        run: |
+          "$RUNNER_TEMP/tidelift" alignment save --revision "$GITHUB_SHA" --branch "${GITHUB_REF##*/}" --directory "$GITHUB_WORKSPACE"
+          sleep 15
+          "$RUNNER_TEMP/tidelift" status --wait "$GITHUB_SHA"
